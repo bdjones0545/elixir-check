@@ -1,7 +1,8 @@
+#!/usr/bin/env node
 import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { basename, resolve } from 'node:path';
+import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export async function check(archive, manifest, nodeVersion = process.versions.node) {
@@ -29,9 +30,13 @@ export async function check(archive, manifest, nodeVersion = process.versions.no
   return { version: m.version, bytes };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+  if (process.argv[2] === '--help' || process.argv[2] === '-h') {
+    console.log('Usage: elixir-check ARCHIVE MANIFEST');
+    process.exit(0);
+  }
   try {
-    if (process.argv.length !== 4) throw new Error('Usage: node check.mjs ARCHIVE MANIFEST');
+    if (process.argv.length !== 4) throw new Error('Usage: elixir-check ARCHIVE MANIFEST');
     const { version, bytes } = await check(process.argv[2], process.argv[3]);
     console.log('Elixir ' + version + ' (' + bytes + ' bytes) matches the manifest. Node.js meets the minimum.');
     console.log('Follow the install guide, then run npm run doctor in the installed directory.');

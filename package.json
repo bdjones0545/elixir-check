@@ -1,6 +1,6 @@
 {
   "name": "elixir-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check an AgentDoctorMD Elixir archive against its release manifest without extracting or executing it.",
   "repository": "github:bdjones0545/elixir-check",
   "homepage": "https://github.com/bdjones0545/elixir-check#readme",

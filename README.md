@@ -1,13 +1,13 @@
 # Check an Elixir download
 
-Use Node.js 20 or later. Download the archive and manifest from the same [Elixir release](https://github.com/bdjones0545/elixir-releases/releases). In the directory with both files, install the checker and run it.
+Use Node.js 20 or later. Download the archive and manifest from the same [Elixir release](https://github.com/bdjones0545/elixir-releases/releases). In the directory with both files, install [elixir-check from npm](https://www.npmjs.com/package/elixir-check) and run it.
 
 ```sh
-npm install https://github.com/bdjones0545/elixir-check/releases/download/v0.1.0/elixir-check-0.1.0.tgz
+npm install elixir-check@0.1.0
 npx --no-install elixir-check elixir-v0.4.2-alpha.tar.gz elixir-v0.4.2-alpha.manifest.json
 ```
 
-If you cloned this repository, use `node check.mjs ARCHIVE MANIFEST` instead.
+You can also [download the checker and its checksum from GitHub](https://github.com/bdjones0545/elixir-check/releases/tag/v0.1.0). If you cloned this repository, run `node check.mjs ARCHIVE MANIFEST`.
 
 The checker reads the files locally and compares the release name, required Node.js version, byte count and SHA-256 digest. It never extracts the archive or runs its contents. A match confirms agreement with the manifest. It cannot establish publisher identity.
 
